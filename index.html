@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyflow</title>
+<meta name="claude:search" content="Website for Keyflow, a Mac app that types your text wherever you click, at a natural pace. Dark page with a live demo of a document being typed letter by letter, a feature list, three steps, pricing with a buy button and questions. Product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--bg2:#161616;--line:#262626;--ink:#d9d7d2;--dim:#8d8a84;--hi:#fff;--blue:#4c8dff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--hi);margin:0;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.mono{font-family:"IBM Plex Mono",monospace}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.caret{display:inline-block;width:.09em;height:1em;background:var(--blue);vertical-align:-.12em;margin-left:2px}
+@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(14,14,14,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font:500 20px "IBM Plex Mono",monospace;color:var(--hi);text-decoration:none}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--dim)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--hi)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="w">
+  <a class="logo" href="#top">keyflow<span class="caret"></span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+  <a class="btn buy" href="https://keyflow.itch.io/keyflow">Buy $9.99</a>
+</div></nav>
+
+<style>
+.hero{padding:72px 0 40px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:19px;color:var(--dim);max-width:30em;margin:22px 0 30px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--dim);font-size:14px}
+.stage{position:relative;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(120% 90% at 70% 0%,#1c2c4f 0%,#0e0e0e 60%);border:1px solid var(--line);padding:6%;overflow:hidden}
+.doc{position:absolute;inset:9% 6% 6% 18%;background:#fff;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);color:#222;font:15px/1.65 Georgia,serif;padding:7% 8%;overflow:hidden}
+.doc .bar{position:absolute;top:0;left:0;right:0;height:30px;background:#f1f3f4;border-bottom:1px solid #e3e3e3;font:12px "IBM Plex Sans";color:#555;display:flex;align-items:center;padding:0 12px;gap:8px}
+.doc .bar i{width:10px;height:12px;background:var(--blue);border-radius:2px}
+#out{margin-top:14px;white-space:pre-wrap}
+#out b{font-weight:700}#out ul{margin:4px 0;padding-left:22px}
+.app{position:absolute;left:4%;bottom:7%;width:44%;background:#141414;border:1px solid #2c2c2c;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.7);font:12px "IBM Plex Mono",monospace;color:var(--ink);overflow:hidden}
+.app .top{padding:9px 12px;border-bottom:1px solid #2a2a2a;color:var(--hi)}
+.app .src{padding:12px;color:var(--dim);line-height:1.6;height:110px;overflow:hidden}
+.app .bot{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid #2a2a2a}
+.app .go{background:var(--blue);color:#fff;border-radius:5px;padding:3px 10px}
+#pct{color:var(--hi)}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:44px}}
+@media(max-width:520px){.doc{inset:6% 4% 38% 4%;font-size:13px}.app{left:4%;right:4%;width:auto;bottom:4%}}
+</style>
+<header class="hero" id="top"><div class="w">
+  <div>
+    <h1>Stop retyping.<br>Let your Mac type it.</h1>
+    <p>Paste your text once, click where it goes, and Keyflow types it letter by letter at a natural pace, with bold, italics and bullet points intact.</p>
+    <div class="row"><a class="btn buy" href="https://keyflow.itch.io/keyflow">Buy Keyflow · $9.99</a><a class="btn ghost" href="#how">See how it works</a></div>
+    <small>For Mac, Apple chip and Intel. One payment, use it on 2 Macs.</small>
+  </div>
+  <div class="stage" aria-label="Keyflow typing a document, letter by letter">
+    <div class="doc"><div class="bar"><i></i>Lab notes — Docs</div><div id="out"></div></div>
+    <div class="app"><div class="top">keyflow<span class="caret"></span></div>
+      <div class="src">**Results**<br>- Plants in sunlight grew 4 cm<br>- Plants in shade grew 1 cm<br>Light clearly matters for *growth*.</div>
+      <div class="bot"><span>typing <b id="pct">0%</b></span><span class="go">Type</span></div></div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:110px 0;border-top:1px solid var(--line);position:relative}
+.tag{font:500 13px "IBM Plex Mono",monospace;color:var(--blue);display:inline-flex;gap:8px;align-items:center;margin-bottom:18px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.h2{font-size:clamp(34px,4.6vw,56px);max-width:15em}
+.sub{color:var(--dim);font-size:18px;max-width:34em;margin:18px 0 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+
+<style>
+.how{background:linear-gradient(180deg,#0e0e0e,#10131b 60%,#0e0e0e)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px;position:relative}
+.step{background:#131313;border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .3s,transform .3s}
+.step:hover{border-color:#3a5fa8;transform:translateY(-4px)}
+.step .vis{height:150px;border-radius:10px;background:#0b0b0b;border:1px solid #222;margin-bottom:22px;position:relative;overflow:hidden;font:12px/1.6 "IBM Plex Mono",monospace;color:var(--dim)}
+.step .n{font:500 13px "IBM Plex Mono",monospace;color:var(--blue)}
+.step h3{font-size:22px;margin:6px 0 8px}
+.step p{margin:0;color:var(--dim);font-size:15.5px}
+.step kbd{font:12px "IBM Plex Mono",monospace;background:#1d1d1d;border:1px solid #333;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--hi)}
+.step{opacity:.55;transition:opacity .4s,border-color .4s,transform .3s}
+.step.on{opacity:1;border-color:#3a5fa8;box-shadow:0 0 40px rgba(76,141,255,.12)}
+.vis{height:200px!important}
+.mw{position:absolute;inset:14px;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.mw .tb{height:24px;display:flex;align-items:center;gap:5px;padding:0 9px;font:11px "IBM Plex Mono",monospace;flex:none}
+.mw .tb i{width:7px;height:7px;border-radius:50%;background:#444}
+.kw{background:#141414;border:1px solid #2c2c2c}.kw .tb{border-bottom:1px solid #262626;color:var(--hi)}
+.kw .tx{flex:1;padding:10px 12px;font:12px/1.6 "IBM Plex Mono",monospace;color:var(--ink);position:relative}
+.kw .ph{color:#555}
+.kw .bt{position:absolute;right:10px;bottom:8px;background:var(--blue);color:#fff;border-radius:5px;padding:2px 9px;font:11px "IBM Plex Mono",monospace;transition:transform .15s}
+.kw .bt.press{transform:scale(.88)}
+.dw{background:#fff;color:#222}.dw .tb{background:#f1f3f4;border-bottom:1px solid #e2e2e2;color:#555;font-family:"IBM Plex Sans"}
+.dw .tb b{width:8px;height:10px;background:var(--blue);border-radius:2px;margin-right:3px}
+.dw .pg{flex:1;padding:12px 16px;font:13px/1.6 Georgia,serif;position:relative}
+.dw .cr{display:inline-block;width:1.5px;height:1em;background:#1a73e8;vertical-align:-.15em;animation:b 1s steps(1) infinite}
+.pill{position:absolute;right:10px;bottom:8px;background:#111;color:#fff;border-radius:20px;padding:2px 9px;font:10.5px "IBM Plex Mono",monospace}
+.pill b{color:var(--blue);font-weight:500}
+.menu{position:absolute;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:7px;padding:4px;font:11.5px "IBM Plex Sans";color:#ddd;width:96px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;z-index:2}
+.menu div{padding:3px 8px;border-radius:4px}.menu .hl{background:var(--blue);color:#fff}
+.ptr2{position:absolute;width:14px;z-index:3;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1)}
+.clk{position:absolute;width:22px;height:22px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--blue);opacity:0;pointer-events:none;z-index:2}
+.clk.go{animation:ring .6s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.cnt{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;font:600 32px "IBM Plex Mono",monospace;box-shadow:0 0 30px rgba(76,141,255,.6);opacity:0;transition:opacity .15s;z-index:2}
+.cap{position:absolute;left:14px;bottom:10px;font:11px "IBM Plex Mono",monospace;color:var(--blue)}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:75px;height:1px;background:linear-gradient(90deg,transparent,#3a5fa8,transparent);z-index:-1}
+@media(max-width:860px){.track{grid-template-columns:minmax(0,1fr)}.track::before{display:none}}
+</style>
+<section class="sec how" id="how"><div class="w">
+  <span class="tag rv">how it works</span>
+  <h2 class="h2 rv">Three steps. Then your hands are free.</h2>
+  <div class="track">
+    <div class="step rv" id="s1"><div class="vis" id="vA"><div class="mw kw"><div class="tb"><i></i><i></i><i></i>&nbsp;keyflow</div><div class="tx"><span class="ph" id="aT">Paste or write what you want typed.</span><span class="bt" id="aB">Type</span></div></div>
+      <div class="menu" id="aM" style="left:90px;top:70px"><div>Cut</div><div>Copy</div><div id="aP">Paste</div></div>
+      <div class="clk" id="aC"></div><svg class="ptr2" id="aR" viewBox="0 0 16 20" style="left:85%;top:85%"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#000"/></svg></div>
+      <span class="n">step 1</span><h3>Paste</h3><p>Drop your text into Keyflow, or grab it straight off a video, image or PDF with <kbd>⌘⇧2</kbd>.</p></div>
+    <div class="step rv" id="s2"><div class="vis" id="vB"><div class="mw dw"><div class="tb"><b></b>Untitled document</div><div class="pg"><span class="cr" id="bCr" style="display:none"></span></div></div>
+      <div class="cnt" id="bN">3</div>
+      <div class="clk" id="bC"></div><svg class="ptr2" id="bR" viewBox="0 0 16 20" style="left:85%;top:85%"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#000"/></svg></div>
+      <span class="n">step 2</span><h3>Click where it goes</h3><p>Press Type, then click into Google Docs, Word, Notes or any app. You get a short countdown.</p></div>
+    <div class="step rv" id="s3"><div class="vis" id="vC"><div class="mw dw"><div class="tb"><b></b>Untitled document</div><div class="pg"><span id="cT"></span><span class="cr"></span><span class="pill">keyflow <b id="cP">0%</b></span></div></div></div>
+      <span class="n">step 3</span><h3>Watch it type</h3><p>Keyflow types it out at the speed you chose, at a natural pace with optional typos it fixes itself. Pause or stop anytime with <kbd>⌘⇧Space</kbd> or <kbd>⌘⇧Esc</kbd>.</p></div>
+  </div>
+</div></section>
+
+<style>
+.try{background:radial-gradient(60% 50% at 50% 0%,rgba(76,141,255,.14),transparent 70%),#0e0e0e}
+.play{position:relative;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:48px}
+.badge{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:2;background:var(--blue);color:#fff;font:500 12.5px "IBM Plex Mono",monospace;padding:5px 14px;border-radius:20px;box-shadow:0 0 24px rgba(76,141,255,.5);white-space:nowrap}
+.win{background:#121212;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #222;font:13px "IBM Plex Mono",monospace;color:var(--hi)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#333}.win .bar i:nth-child(1){background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:10px}
+#src{flex:1;min-height:250px;resize:none;background:none;border:0;color:var(--ink);font:15px/1.7 "IBM Plex Mono",monospace;padding:18px 20px;outline:none}
+.ctrl{border-top:1px solid #222;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;font:13px "IBM Plex Mono",monospace;color:var(--dim)}
+.ctrl label{display:flex;flex-direction:column;gap:6px}.ctrl b{color:var(--hi);font-weight:500}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue);height:24px}
+.ctrl .row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tg{min-height:36px;padding:0 12px;border-radius:7px;background:#1b1b1b;border:1px solid #2e2e2e;color:var(--dim);font:13px "IBM Plex Mono",monospace;cursor:pointer}
+.tg[aria-pressed=true]{color:var(--hi);border-color:#3a5fa8;background:#16203a}
+.ctrl .go{margin-left:auto;min-height:40px}
+.paper{background:#fff;color:#222;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.paper .bar{background:#f1f3f4;border-bottom:1px solid #e3e3e3;color:#555;font:13px "IBM Plex Sans";padding:11px 16px;display:flex;justify-content:space-between}
+.paper .bar b{color:var(--blue);font-weight:600}
+#doc{flex:1;min-height:320px;padding:26px 30px;font:16px/1.7 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#doc ul{margin:0;padding-left:24px;white-space:normal}#doc li{white-space:pre-wrap}
+#doc .cur{display:inline-block;width:2px;height:1.05em;background:#1a73e8;vertical-align:-.18em;animation:b 1s steps(1) infinite}
+#doc .typo{background:#ffe1de}
+.hint{margin-top:14px;color:var(--dim);font-size:14px}
+.hint code{color:var(--ink)}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec try" id="try"><div class="w">
+  <span class="tag rv">interactive preview</span>
+  <h2 class="h2 rv">Type anything. Watch Keyflow type it back.</h2>
+  <p class="sub rv">This is a <b style="color:var(--hi)">preview that runs right here in your browser</b>, so you can see how Keyflow types before you buy. Change the speed, turn on typos, and hit Type. The real app types into Google Docs, Word or any app on your Mac.</p>
+  <div class="play rv"><span class="badge">● preview · try it</span>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>keyflow<span class="caret"></span></span></div>
+      <textarea id="src" spellcheck="false" aria-label="Text to type">**My weekend plan**
+- Finish the *history* reading
+- Practice piano for 30 minutes
+- Call grandma on Sunday
+Keyflow typed all of this for me.</textarea>
+      <div class="ctrl">
+        <label for="wpm">speed <b id="wpmV">70 wpm</b><input type="range" id="wpm" min="20" max="200" step="5" value="70"></label>
+        <label for="typ">typos <b id="typV">off</b><input type="range" id="typ" min="0" max="5" step="0.5" value="0"></label>
+        <div class="row">
+          <button class="tg" id="fmt" aria-pressed="true">format on</button>
+          <button class="btn go" id="go">▶ Type</button>
+        </div>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="bar"><span>Preview document</span><span id="stat">ready</span></div>
+      <div id="doc"><span class="cur"></span></div>
+    </div>
+  </div>
+  <p class="hint rv">Tip: <code>**bold**</code>, <code>*italics*</code>, <code>__underline__</code>, and lines starting with <code>- </code> become bullets.</p>
+</div></section>
+
+<style>
+.feat{background:#0e0e0e;padding:80px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.tl{background:#131313;border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .3s,transform .3s}
+.tl:hover{border-color:#3a5fa8;transform:translateY(-3px)}
+.tl span{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#16203a;color:var(--blue);font:600 20px "IBM Plex Sans",sans-serif;margin-bottom:16px}
+.tl h3{font-size:19px;margin:0 0 4px}.tl p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:52px}
+.bx{background:#131313;border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:border-color .3s}
+.bx:hover{border-color:#3a5fa8}
+.bx h3{font-size:20px;margin:0 0 8px}.bx p{margin:0;color:var(--dim);font-size:15px}
+.bx .k{font:500 12.5px "IBM Plex Mono",monospace;color:var(--blue);display:block;margin-bottom:14px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.demo{margin-top:20px;font:14px "IBM Plex Mono",monospace;color:var(--ink);background:#0b0b0b;border:1px solid #222;border-radius:10px;padding:14px 16px}
+.mx b{color:var(--blue);font-weight:500}
+.grab{height:92px;position:relative}
+.grab .sel{position:absolute;inset:12px 30% 30px 12px;border:1.5px dashed var(--blue);background:rgba(76,141,255,.08);animation:sel 3.5s ease infinite;transform-origin:top left}
+.grab span{position:absolute;right:12px;bottom:10px;color:#28c840;font-size:12px}
+@keyframes sel{0%{transform:scale(0)}40%,100%{transform:scale(1)}}
+.clip div{padding:6px 0;border-bottom:1px solid #1e1e1e;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clip div:first-child{color:var(--hi)}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.sym span{padding:6px 0;border-radius:6px;background:#181818;color:var(--hi)}
+.keys{display:flex;gap:8px;flex-wrap:wrap}.keys kbd{font:13px "IBM Plex Mono",monospace;background:#1d1d1d;border:1px solid #333;border-bottom-width:3px;border-radius:7px;padding:6px 10px;color:var(--hi)}
+.keys .lk{opacity:.35;text-decoration:line-through}
+.sp u{text-decoration:underline wavy #ff5f57;text-underline-offset:4px}
+@media(max-width:900px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.s2,.s3,.s4{grid-column:span 1}.wide{grid-column:1/-1}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}}
+</style>
+<section class="sec feat" id="features"><div class="w">
+  <span class="tag rv">features</span>
+  <h2 class="h2 rv">And it does more.</h2>
+  <div class="tiles">
+    <div class="tl rv"><span>⌨</span><h3>Types anywhere</h3><p>Docs, Word, Notes, email.</p></div>
+    <div class="tl rv"><span><b>B</b> <i>I</i></span><h3>Keeps formatting</h3><p>Bold, italics, bullets.</p></div>
+    <div class="tl rv"><span>⬚</span><h3>Grab text</h3><p>From videos, images, PDFs.</p></div>
+    <div class="tl rv"><span>x²</span><h3>Math ready</h3><p>x^2 types as x².</p></div>
+    <div class="tl rv"><span>⏸</span><h3>Pause &amp; lock</h3><p>Stop anytime. Lock your keys.</p></div>
+    <div class="tl rv"><span>Ω</span><h3>Symbols &amp; clipboard</h3><p>One click to copy.</p></div>
+  </div>
+</div></section>
+
+<style>
+.inst{background:#0e0e0e;padding:80px 0}
+.isteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px;counter-reset:i}
+.isteps div{background:#131313;border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:i}
+.isteps div::before{content:counter(i);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#16203a;color:var(--blue);font:600 14px "IBM Plex Mono",monospace;margin-bottom:12px}
+.isteps h3{font-size:16px;margin:0 0 4px}.isteps p{margin:0;color:var(--dim);font-size:14px}
+.inst small{display:block;margin-top:16px;color:var(--dim);font-size:14px}
+@media(max-width:900px){.isteps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.isteps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec inst" id="install"><div class="w">
+  <span class="tag rv">install</span>
+  <h2 class="h2 rv">Installing takes a minute.</h2>
+  <div class="isteps rv">
+    <div><h3>Download</h3><p>Pick Apple Chip (M1 or newer) or Intel.</p></div>
+    <div><h3>Drag to Applications</h3><p>Open the zip, drag Keyflow in.</p></div>
+    <div><h3>Open it</h3><p>First time: right-click → Open → Open.</p></div>
+    <div><h3>Activate</h3><p>Paste your license key from your email.</p></div>
+    <div><h3>Allow access</h3><p>Accessibility to type, Screen Recording to grab text.</p></div>
+  </div>
+  <small class="rv">Not sure which Mac you have? Apple menu → About This Mac.</small>
+</div></section>
+<style>
+.price{background:linear-gradient(180deg,#0e0e0e,#0f1424)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.card{position:relative;background:#131313;border:1px solid #2c3d63;border-radius:18px;padding:38px;box-shadow:0 0 0 1px rgba(76,141,255,.08),0 40px 120px rgba(76,141,255,.18)}
+.amt{font:700 72px "IBM Plex Sans",system-ui,sans-serif;color:var(--hi);line-height:1;letter-spacing:-.03em}.amt small{font-size:18px;color:var(--dim);font-weight:400;letter-spacing:0}
+.card ul{list-style:none;padding:0;margin:26px 0 30px;font-size:16px}.card li{padding:10px 0;border-bottom:1px solid #222;display:flex;gap:12px}
+.card li::before{content:"✓";color:var(--blue)}
+.card .btn{width:100%;justify-content:center;min-height:56px;font-size:17px}
+.card .note{font-size:13.5px;color:var(--dim);margin:14px 0 0;text-align:center}
+@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec price" id="buy"><div class="w pr">
+  <div class="rv">
+    <span class="tag">pricing</span>
+    <h2 class="h2">One price. Yours to keep.</h2>
+    <p class="sub">No subscription. Buy once, get every update, and use it on up to two of your Macs. Checkout is handled securely by itch.io with a card or PayPal.</p>
+  </div>
+  <div class="card rv">
+    <div class="amt">$9.99 <small>one time</small></div>
+    <ul><li>Types anywhere you click, at a natural pace</li><li>Optional self-correcting typos</li><li>Bold, italics, underline and bullets</li><li>Grab text, clipboard history, symbols</li><li>Free updates · 2 Macs per license</li></ul>
+    <a class="btn buy" id="buyMain" href="https://keyflow.itch.io/keyflow">Buy Keyflow</a>
+    <p class="note">Download link and license key arrive by email.</p>
+  </div>
+</div></section>
+
+<style>
+.faq{background:#0e0e0e}
+.qs{margin-top:40px;max-width:860px;border-top:1px solid var(--line)}
+.qs details{border-bottom:1px solid var(--line);padding:22px 0}
+.qs summary{cursor:pointer;color:var(--hi);font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";font:400 22px "IBM Plex Mono";color:var(--blue);transition:transform .25s}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs p{color:var(--dim);margin:12px 0 0;max-width:40em}
+.end{padding:90px 0;text-align:center;border-top:1px solid var(--line);background:radial-gradient(50% 80% at 50% 100%,rgba(76,141,255,.18),transparent 70%)}
+.end h2{font-size:clamp(34px,5vw,60px)}
+.end .btn{margin-top:28px;min-height:56px;padding:0 30px;font-size:17px}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+<section class="sec faq" id="faq"><div class="w">
+  <span class="tag rv">faq</span>
+  <h2 class="h2 rv">Questions</h2>
+  <div class="qs" id="qs"></div>
+</div></section>
+<section class="end"><div class="w">
+  <h2 class="rv">Stop retyping<span class="caret"></span></h2>
+  <a class="btn buy rv" href="https://keyflow.itch.io/keyflow">Get Keyflow · $9.99</a>
+</div></section>
+<footer><div class="w"><span class="mono">keyflow<span class="caret"></span></span><span>Made for Mac · <a href="https://keyflow.itch.io/keyflow">keyflow.itch.io</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const qs=[
+ ['What Macs does it work on?','Any Mac with macOS 11 or newer, both Apple chip (M1 and later) and Intel. There are two downloads; pick the one for your Mac.'],
+ ['Is it a subscription?','No. You pay once and keep it, including future updates.'],
+ ['How many computers can I use it on?','Your license key works on 2 of your own Macs.'],
+ ['What do I need to allow?','Accessibility, so Keyflow can type into other apps, and Screen Recording only if you use Grab text. Your Mac asks the first time.'],
+ ['Does my text get sent anywhere?','No. Typing, grabbing text and the clipboard all happen on your Mac. Only your license key is checked online.'],
+];
+$('qs').innerHTML=qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Steps story: paste -> click into doc -> it types
+{
+const TXT='Photosynthesis turns sunlight into food for the plant.';
+const at=(el,x,y)=>{el.style.left=x;el.style.top=y};
+const click=async(c,r)=>{c.style.left=r.style.left;c.style.top=r.style.top;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');await sleep(350)};
+const on=n=>['s1','s2','s3'].forEach((id,i)=>$(id).classList.toggle('on',i===n));
+async function story(){
+ for(;;){
+  // reset
+  $('aT').className='ph';$('aT').textContent='Paste or write what you want typed.';$('aM').style.display='none';$('aP').className='';
+  $('bCr').style.display='none';$('bN').style.opacity=0;$('cT').textContent='';$('cP').textContent='0%';
+  at($('aR'),'85%','85%');at($('bR'),'85%','85%');
+  // 1: right-click, Paste
+  on(0);await sleep(500);
+  at($('aR'),'80px','62px');await sleep(1000);
+  await click($('aC'),$('aR'));$('aM').style.display='block';await sleep(500);
+  at($('aR'),'110px','118px');await sleep(900);$('aP').className='hl';await sleep(300);
+  await click($('aC'),$('aR'));$('aM').style.display='none';
+  $('aT').className='';$('aT').textContent=TXT;await sleep(900);
+  at($('aR'),'calc(100% - 46px)','calc(100% - 30px)');await sleep(1000);
+  $('aB').classList.add('press');await click($('aC'),$('aR'));$('aB').classList.remove('press');await sleep(500);
+  // 2: click into blank doc, countdown
+  on(1);await sleep(400);
+  at($('bR'),'60px','72px');await sleep(1000);
+  await click($('bC'),$('bR'));$('bCr').style.display='inline-block';
+  for(const n of [3,2,1]){$('bN').textContent=n;$('bN').style.opacity=1;await sleep(650);$('bN').style.opacity=0;await sleep(150)}
+  // 3: it types
+  on(2);
+  for(let i=0;i<TXT.length;i++){$('cT').textContent+=TXT[i];$('cP').textContent=Math.round((i+1)/TXT.length*100)+'%';await sleep(still?0:55+Math.random()*60)}
+  $('cP').textContent='✓ done';await sleep(2500);
+ }
+}
+const io3=new IntersectionObserver(es=>{if(es[0].isIntersecting){io3.disconnect();story()}},{threshold:.3});io3.observe($('how'));
+}
+
+// "Types anywhere" rotating app names
+const apps=['Google Docs','Microsoft Word','Pages','Notes','Gmail','Notion','Canvas'];let ai=0;
+false&&setInterval(async()=>{const el=$('anyw');ai=(ai+1)%apps.length;
+ while(el.textContent.length){el.textContent=el.textContent.slice(0,-1);await sleep(30)}
+ for(const ch of apps[ai]){el.textContent+=ch;await sleep(60)}},2600);
+
+// Math demo
+const sup={'2':'²','3':'³','n':'ⁿ'};
+false&&setInterval(()=>{const el=$('mx');el.dataset.on=el.dataset.on?'':'1';
+ el.innerHTML=el.dataset.on?'x<b>²</b> + y<b>²</b> = z<b>²</b>':'x^2 + y^2 = z^2'},2000);
+
+// ---------- live playground ----------
+const N={q:'wa',w:'qes',e:'wrd',r:'etf',t:'ryg',y:'tuh',u:'yij',i:'uok',o:'ipl',p:'ol',a:'qsz',s:'awd',d:'sef',f:'drg',g:'fth',h:'gyj',j:'huk',k:'jil',l:'kop',z:'asx',x:'zsc',c:'xdv',v:'cfb',b:'vgn',n:'bhm',m:'njk'};
+function segs(str,st={b:0,i:0,u:0}){
+ const toks=[['**','b'],['__','u'],['*','i']];
+ for(let i=0;i<str.length;i++)for(const[tok,f]of toks){
+  if(!str.startsWith(tok,i))continue;
+  if(tok==='*'&&(str[i+1]==='*'||str[i-1]==='*'))continue;
+  const a=str[i+tok.length];if(!a||/\s/.test(a))continue;
+  let j=i+tok.length+1,cl=-1;
+  while((j=str.indexOf(tok,j))!==-1){if(!/\s/.test(str[j-1])&&(tok!=='*'||(str[j+1]!=='*'&&str[j-1]!=='*'))){cl=j;break}j++}
+  if(cl<0)continue;
+  return[...(i?[{t:str.slice(0,i),...st}]:[]),...segs(str.slice(i+tok.length,cl),{...st,[f]:1}),...segs(str.slice(cl+tok.length),st)];
+ }
+ return str?[{t:str,...st}]:[];
+}
+function parse(text,fmt){
+ return text.split('\n').map(l=>{
+  const m=fmt&&l.match(/^\s*[-*•]\s+(.*)$/);
+  return m?{li:1,s:segs(m[1])}:{li:0,s:fmt?segs(l):(l?[{t:l}]:[])};
+ });
+}
+let run=0;
+async function play(){
+ const id=++run,doc=$('doc'),wpm=+$('wpm').value,typ=+$('typ').value/100,fmt=$('fmt').getAttribute('aria-pressed')==='true';
+ doc.innerHTML='';const cur=document.createElement('span');cur.className='cur';
+ const lines=parse($('src').value,fmt);
+ const total=lines.reduce((n,l)=>n+l.s.reduce((k,s)=>k+s.t.length,0)+1,0);
+ const base=60000/(wpm*5);let done=0,ul=null;const t0=performance.now();
+ $('go').textContent='■ Stop';
+ for(const [n,l] of lines.entries()){
+  let box;
+  if(l.li){if(!ul){ul=document.createElement('ul');doc.appendChild(ul)}box=document.createElement('li');ul.appendChild(box)}
+  else{ul=null;box=document.createElement('div');doc.appendChild(box);if(!l.s.length)box.innerHTML='&nbsp;'}
+  for(const s of l.s){
+   let el=document.createElement(s.b?'b':'span');let inner=el;
+   if(s.i){const i=document.createElement('i');inner.appendChild(i);inner=i}
+   if(s.u){const u=document.createElement('u');inner.appendChild(u);inner=u}
+   box.appendChild(el);box.appendChild(cur);
+   const tn=document.createTextNode('');inner.appendChild(tn);
+   for(const ch of s.t){
+    if(id!==run)return;
+    const lo=ch.toLowerCase();
+    if(typ&&N[lo]&&Math.random()<typ){
+     const w=N[lo][Math.floor(Math.random()*N[lo].length)];
+     const bad=document.createElement('span');bad.className='typo';bad.textContent=ch===lo?w:w.toUpperCase();
+     el.after(bad);bad.after(cur);
+     await sleep(base*1.4+200);if(id!==run)return;
+     bad.remove();box.appendChild(cur);await sleep(140);
+    }
+    tn.textContent+=ch;done++;
+    let ms=base*(0.55+Math.random()*0.9);
+    if(',;:'.includes(ch))ms+=150;else if('.!?'.includes(ch))ms+=320;
+    const live=Math.round(done/5/((performance.now()-t0)/60000))||0;
+    $('stat').innerHTML=`typing · <b>${Math.round(done/total*100)}%</b>`;
+    await sleep(still?0:ms);
+   }
+  }
+  done++;box.appendChild(cur);
+  if(n<lines.length-1)await sleep(still?0:base*3);
+ }
+ if(id===run){$('stat').textContent='✓ done';$('go').textContent='▶ Type again'}
+}
+$('go').addEventListener('click',()=>{if($('go').textContent.startsWith('■')){run++;$('go').textContent='▶ Type';$('stat').textContent='stopped';return}play()});
+$('wpm').addEventListener('input',e=>$('wpmV').textContent=e.target.value+' wpm');
+$('typ').addEventListener('input',e=>$('typV').textContent=+e.target.value?e.target.value+'%':'off');
+$('fmt').addEventListener('click',e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent='format '+(on?'on':'off')});
+// start once when it scrolls into view
+const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();play()}},{threshold:.4});io2.observe($('doc'));
+
+{
+// Demo: type the doc letter by letter.
+const out=document.getElementById('out'),pct=document.getElementById('pct');
+const parts=[['b','Results'],['n'],['li','Plants in sunlight grew 4 cm'],['li','Plants in shade grew 1 cm'],['t','Light clearly matters for '],['i','growth'],['t','.']];
+const total=parts.reduce((n,p)=>n+(p[1]||'').length,0);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+async function run(){
+  out.innerHTML='';let done=0,ul=null,line=null;
+  for(const [k,txt] of parts){
+    if(k==='n'){continue}
+    if(k==='li'){if(!ul){ul=document.createElement('ul');out.appendChild(ul)}line=document.createElement('li');ul.appendChild(line)}
+    else if(k==='b'){line=document.createElement('b');out.appendChild(line)}
+    else{ if(ul){ul=null;line=document.createElement('div');out.appendChild(line)} if(!line||line.tagName!=='DIV'){line=document.createElement('div');out.appendChild(line)} }
+    let el=line; if(k==='i'){el=document.createElement('i');line.appendChild(el)}
+    else if(k==='t'){el=document.createElement('span');line.appendChild(el)}
+    for(const ch of txt){el.textContent+=ch;done++;pct.textContent=Math.round(done/total*100)+'%';if(!still)await new Promise(r=>setTimeout(r,45+Math.random()*70))}
+  }
+  if(!still)setTimeout(run,3000);
+}
+run();
+
+}
+
+
+// On the real site, open itch.io's checkout right on the page.
+const s=document.createElement('script');s.src='https://static.itch.io/api.js';
+s.onload=()=>{try{document.querySelectorAll('.buy').forEach(b=>Itch.attachBuyButton(b,{user:'keyflow',game:'keyflow'}))}catch(e){}};
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
